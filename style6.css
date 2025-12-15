@@ -1,0 +1,627 @@
+/* Color Palette:
+   Primary Light BG: #f8f8f8 (Near White)
+   Secondary Light BG: #f0f0f0 (Soft Light Gray) - Soothing Contrast
+   Accent/Teal: #66bb6a (Calm Seafoam Green)
+   Highlight/Gold: #ffc107 (Warm Amber)
+   Text: #333333 (Soft Dark Gray)
+*/
+/* Color Palette:
+   Primary: #4CAF50 (Forest Green) - for accents
+   Background: #f4f4f4 (Soft Light Gray)
+   Text: #333
+   Panel BG: #ffffff (Clean White)
+*/
+
+/* --- Color Variables --- */
+:root {
+    /* LIGHT MODE DEFAULTS */
+    --bg-primary: #f5f5f5;        /* Light background */
+    --bg-secondary: #ffffff;      /* Card/Header background */
+    --text-primary: #333333;      /* Dark text */
+    --text-muted: #666666;        /* Muted text */
+    --accent-color: #ffc107;      /* Blue accent */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --panel-header:#4CAF50;
+}
+
+.dark-mode {
+    /* DARK MODE OVERRIDES */
+    --bg-primary: #1a1a1a;   
+    --background-page: #1a1a1a;
+    --background-page2: #2c2c2c;    /* Dark background */
+    --bg-secondary: #2c2c2c;      /* Card/Header background */
+    --text-primary: #f0f0f0;      /* Light text */
+    --text-muted: #aaaaaa;        /* Muted text */
+    --accent-color: #5bc0de;      /* Light blue accent */
+    --shadow-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- 3. Toggle Button Styling --- */
+
+.theme-toggle {
+    /* position: fixed;
+    top: 20px;
+    right: 20px; */
+    background-color: var(--accent-color);
+    color: var(--bg-secondary); /* Text/Icon color should contrast with accent */
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-left: 1.5rem;
+    /* z-index: 1000; */
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: background-color 0.3s, transform 0.3s, color 0.3s;
+    animation: togglePulse 1.5s infinite alternate;
+}
+@keyframes togglePulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 193, 7, 0.9); }
+}
+
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background-color: darken(var(--accent-color), 10%); /* Hover effect */
+}
+
+/* Ensure the icon color updates properly in dark mode */
+.dark-mode .theme-toggle {
+    color: var(--text-primary); /* Use primary text color for the icon */
+    background-color: var(--accent-color);
+}
+
+/* --- Main Content Area --- */
+.main-content {
+    padding: 20px;
+    transition: margin-left 0.5s; /* Smooth transition when sidebar is open */
+}
+
+.info-block {
+    background-color: #e0f2f1; /* Light teal background */
+    border-left: 5px solid #4CAF50;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 4px;
+}
+
+/* --- Side Panel Styles --- */
+.side-panel {
+    height: 100%; /* Full height */
+    width: 0; /* Initially hidden */
+    position: fixed;
+    z-index: 100; /* Stay on top */
+    top: 0;
+    left: 0;
+    background-color: #ffffff;
+    overflow-x: hidden; /* Disable horizontal scroll */
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    transition: 0.5s; /* Slide-in animation speed */
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Header/Logo */
+.panel-header {
+    padding: 10px 25px 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #4CAF50;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    background-color: var(--bg-secondary);
+    color: var(--panel-header);
+}
+
+/* Links/Options */
+.side-panel a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1em;
+    color: #333;
+    display: block;
+    transition: 0.3s;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.side-panel a i {
+    margin-right: 15px;
+    color: #999;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Hover Effect */
+.side-panel a:hover {
+    color: #4CAF50;
+    background-color: #e0f2f1; /* Light teal on hover */
+}
+.side-panel a:hover i {
+    color: #4CAF50;
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px !important; /* Override font size for clear 'x' */
+    margin-left: 50px;
+    color: #666;
+    padding: 8px !important;
+}
+
+/* Divider */
+.panel-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 15px 25px;
+}
+
+/* Footer/Status */
+.panel-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 25px;
+    background-color: #f9f9f9;
+    font-size: 0.9em;
+    color: #666;
+    border-top: 1px solid #eee;
+    background-color: var(--background-page2);
+}
+
+/* Open Button Style */
+.open-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+.open-btn:hover {
+    background-color: #45a049;
+}
+
+body {
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+     background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+
+
+/* --- Global Styles --- */
+.first {
+    font-family: 'Playfair Display', serif; /* Elegant Header Font */
+    font-size: 2.5em;
+    color: #333333; 
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 700;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary); 
+}
+
+.second{
+    font-family: 'Playfair Display', serif; /* Elegant Header Font */
+    font-size: 2.5em;
+    color: #333333; 
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 700;
+}
+section {
+    padding: 80px 50px;
+}
+
+/* Accent Section (Slightly Darker Light BG for contrast) */
+.accent-section {
+    background-color: #f0f0f0;
+}
+.lightest-section {
+    background-color: white;
+}
+
+/* Buttons */
+.btn-primary {
+    display: inline-block;
+    background-color: #66bb6a; /* Teal/Green */
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 10px rgba(102, 187, 106, 0.4);
+}
+.btn-primary:hover {
+    background-color: #4CAF50;
+    transform: translateY(-2px);
+}
+.btn-secondary {
+    background: none;
+    border: 2px solid #ffc107; /* Gold border */
+    color: #333333;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    margin-top: 20px;
+}
+.btn-secondary:hover {
+    background-color: #ffc107;;
+}
+
+
+/* --- 1. Navigation Bar --- */
+.navbar {
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-left: 0%;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.putter{
+    display: flex;
+    margin-left: 0%;
+    margin-right: 15%; 
+}
+
+.logo {
+    color: #66bb6a;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+    font-weight: bold;
+    transition: color 0.3s;
+    margin-top: 1rem;
+}
+
+.nav-links a {
+    color: #333333;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-weight: 400;
+    transition: color 0.3s, border-bottom 0.3s;
+    border-bottom: 2px solid transparent;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Navigation Hover Effect */
+.nav-links a:hover {
+    color: #66bb6a;
+    border-bottom: 2px solid #ffc107; /* Gold accent underline */
+}
+
+/* Search Bar Styling */
+.search-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+}
+.search-container:focus-within {
+    box-shadow: 0 0 5px rgba(102, 187, 106, 0.7);
+}
+
+.search-input {
+    padding: 8px 15px;
+    border: none;
+    background-color: white;
+    color: #333333;
+    width: 150px;
+}
+.search-input:focus {
+    outline: none;
+}
+
+.search-btn {
+    padding: 8px 12px;
+    background-color: #f0f0f0;
+    color: #66bb6a;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.search-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- 2. Image Slider --- */
+.slider-container {
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+.slider {
+    display: flex;
+    width: 400%; 
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+}
+.slide {
+    width: 25%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- 3. Card Section --- */
+.card-section {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    text-align: center;
+}
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 300px;
+    text-align: left;
+    transition: transform 0.4s, box-shadow 0.4s;
+    opacity: 0; 
+    transform: translateY(20px);
+}
+
+/* Card Hover Effect (Subtle Lift and Shadow) */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 0 5px #ffc107; /* Gold highlight */
+    border-color: #66bb6a;
+}
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+.card-details {
+    padding: 20px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary); 
+}
+.card-details h3 {
+    color: #66bb6a; /* Teal/Green */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3em;
+    margin-top: 0;
+     background-color: var(--bg-secondary);
+  
+}
+
+/* CSS Card Animation */
+@keyframes fadeInUp {
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+.card.visible {
+    animation: fadeInUp 1s ease-out forwards;
+    background-color: var(--bg-secondary);
+} 
+
+/* --- 4. Two Beautiful Pages --- */
+
+/* Philosophy Page (Accent Section) */
+.philosophy-page {
+    border-top: 5px solid #ffc107;
+    background-color: var(--background-page);
+}
+.philosophy-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    /* background-color: var(--bg-secondary);
+    color: var(--text-primary);*/
+} 
+.philosophy-image {
+    flex: 1;
+    animation: imageFadeIn 1.5s ease-out;
+}
+.philosophy-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.philosophy-text {
+    flex: 1;
+    text-align: left;
+    /* background-color: var(--bg-secondary); */
+}
+.philosophy-text h2 {
+    text-align: left;
+    color: #66bb6a;
+}
+@keyframes imageFadeIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Testimony Page (Lightest Section) */
+.testimony-page {
+    text-align: center;
+    padding: 100px 50px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+.testimony-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+.quote-icon {
+    font-size: 3em;
+    color: #ffc107;
+    margin-bottom: 20px;
+    display: block;
+}
+.testimonial-text {
+    font-size: 1.5em;
+    font-style: italic;
+    color: #555555;
+    margin-bottom: 25px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+.client-name {
+    font-weight: 700;
+    color: #66bb6a;
+    margin-bottom: 30px;
+}
+
+
+/* --- 5. Business Description Section --- */
+.about-section {
+    background: #f8f8f8;
+    text-align: center;
+    padding: 100px 10%;
+    background-color: var(--background-page2);
+    color: var(--text-primary);
+}
+.about-section .attractive-font {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8em;
+    font-weight: 700;
+    color: #333333;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    line-height: 1.2;
+    overflow: hidden;
+    white-space: nowrap;
+    display: inline-block;
+    border-right: 3px solid #66bb6a; /* Teal cursor */
+    background-color: var(--background-page2);
+    color: var(--text-primary);
+}
+
+/* Text Typing Animation */
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+.animate-text {
+    animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
+}
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #66bb6a; } 
+}
+
+/* --- 7. Chatbot Component --- */
+.chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 2000;
+}
+.chatbot-toggle {
+    background-color: #ffc107; /* Gold accent */
+    color: white;
+    width: 60px; height: 60px; border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.7);
+    animation: togglePulse 1.5s infinite alternate;
+}
+@keyframes togglePulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 193, 7, 0.9); }
+}
+.chatbot-window {
+    width: 350px; height: 450px;
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    display: none; flex-direction: column;
+    position: absolute; bottom: 75px; right: 0;
+}
+.chatbot-header { background-color: #66bb6a; color: white; padding: 15px; }
+.bot-message { background-color: #e8f5e9; color: #333; } /* Light green background */
+.user-message { background-color: #ffecb3; color: #333; } /* Light gold background */
+.chatbot-messages { flex-grow: 1; padding: 15px; overflow-y: auto; }
+.message { padding: 8px 12px; border-radius: 15px; margin-bottom: 10px; max-width: 80%; }
+.chatbot-input input { background-color: #f8f8f8; border: 1px solid #ccc; color: #333; }
+.chatbot-input button { background-color: #66bb6a; color: white; }
+
+/* --- 6. Footer (ACCENT/SLIGHTLY DARKER LIGHT SECTION) --- */
+.footer {
+    background-color: #f0f0f0; 
+    color: #555555;
+    padding: 50px 50px 20px;
+    border-top: 2px solid #e0e0e0;
+    background-color: var(--background-page2);
+     color: var(--text-primary);
+}
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    text-align: left;
+}
+.footer-col h3 {
+    color: #66bb6a;
+    border-bottom: 2px solid #ffc107;
+}
+.footer-col i {
+    color: #ffc107;
+}
+.copyright {
+    color: #999;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 15px;
+    text-align: center;
+}
+
+/* Media Queries */
+@media (max-width: 900px) {
+    .navbar { flex-direction: column; align-items: flex-start; }
+    .nav-links { margin-top: 10px; }
+    .search-container { margin-top: 10px; width: 100%; }
+    .search-input { width: 70%; }
+    
+    .philosophy-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .philosophy-text h2 { text-align: center; }
+}
+
